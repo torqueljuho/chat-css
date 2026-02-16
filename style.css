@@ -1,127 +1,265 @@
 :root {
-	/* Colors */
-	--chat--color--primary: #e74266;
-	--chat--color--primary-shade-50: #db4061;
-	--chat--color--primary--shade-100: #cf3c5c;
-	--chat--color--secondary: #20b69e;
-	--chat--color-secondary-shade-50: #1ca08a;
-	--chat--color-white: #fff;
-	--chat--color-light: #f2f4f8;
-	--chat--color-light-shade-50: #e6e9f1;
-	--chat--color-light-shade-100: #c2c5cc;
-	--chat--color-medium: #d2d4d9;
-	--chat--color-dark: #101330;
-	--chat--color-disabled: #d2d4d9;
-	--chat--color-typing: #404040;
+	/* ========================
+	   BRAND COLORS
+	======================== */
+	--chat--color--primary: #001e3b;
+	--chat--color--primary-shade-50: #002a55;
+	--chat--color--primary--shade-100: #003366;
 
-	/* Base Layout */
+	--chat--color--secondary: #1fa3ff;
+	--chat--color-secondary-shade-50: #168ad6;
+
+	--chat--color-white: #ffffff;
+	--chat--color-light: transparent;
+	--chat--color-light-shade-50: rgba(255,255,255,0.08);
+	--chat--color-light-shade-100: rgba(255,255,255,0.15);
+
+	--chat--color-dark: #001e3b;
+	--chat--color-disabled: #cccccc;
+	--chat--color-typing: #888;
+
+
+	/* ========================
+	   BASE
+	======================== */
 	--chat--spacing: 1rem;
-	--chat--border-radius: 0.25rem;
-	--chat--transition-duration: 0.15s;
-	--chat--font-family:
-		-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell,
-		'Helvetica Neue', sans-serif;
 
-	/* Window Dimensions */
-	--chat--window--width: 400px;
+	--chat--border-radius: 14px;
+
+	--chat--transition-duration: 0.2s;
+
+	--chat--font-family:
+		Inter,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+
+
+	/* ========================
+	   WINDOW (FLOATING)
+	======================== */
+	--chat--window--width: 420px;
 	--chat--window--height: 600px;
-	--chat--window--bottom: var(--chat--spacing);
-	--chat--window--right: var(--chat--spacing);
+
+	--chat--window--bottom: 1.5rem;
+	--chat--window--right: 1.5rem;
+
 	--chat--window--z-index: 9999;
-	--chat--window--border: 1px solid var(--chat--color-light-shade-50);
-	--chat--window--border-radius: var(--chat--border-radius);
+
+	/* Ei reunaa eikä taustaa */
+	--chat--window--border: none;
+
+	--chat--window--border-radius: 18px;
+
 	--chat--window--margin-bottom: var(--chat--spacing);
 
-	/* Header Styles */
-	--chat--header-height: auto;
-	--chat--header--padding: var(--chat--spacing);
-	--chat--header--background: var(--chat--color-dark);
-	--chat--header--color: var(--chat--color-light);
-	--chat--header--border-top: none;
-	--chat--header--border-bottom: none;
-	--chat--header--border-left: none;
-	--chat--header--border-right: none;
-	--chat--heading--font-size: 2em;
-	--chat--subtitle--font-size: inherit;
-	--chat--subtitle--line-height: 1.8;
+	/* Leijuva varjo */
+	--chat--window--box-shadow:
+		0 25px 60px rgba(0, 0, 0, 0.35),
+		0 0 0 1px rgba(255,255,255,0.05);
 
-	/* Message Styles */
-	--chat--message--font-size: 1rem;
-	--chat--message--padding: var(--chat--spacing);
-	--chat--message--border-radius: var(--chat--border-radius);
+
+	/* ========================
+	   HEADER
+	======================== */
+	--chat--header--padding: 1.2rem;
+
+	--chat--header--background:
+		linear-gradient(135deg, #001e3b, #002f5e);
+
+	--chat--header--color: #ffffff;
+
+	--chat--heading--font-size: 1.4rem;
+
+	--chat--subtitle--font-size: 0.9rem;
+
+	--chat--subtitle--line-height: 1.4;
+
+
+	/* ========================
+	   BODY / BACKGROUND
+	======================== */
+	--chat--body--background: transparent;
+
+	--chat--footer--background: rgba(255,255,255,0.95);
+
+	--chat--footer--color: #001e3b;
+
+
+	/* ========================
+	   MESSAGES
+	======================== */
+	--chat--message--font-size: 0.95rem;
+
+	--chat--message--padding: 0.8rem 1rem;
+
+	--chat--message--border-radius: 14px;
+
 	--chat--message-line-height: 1.5;
-	--chat--message--margin-bottom: calc(var(--chat--spacing) * 1);
-	--chat--message--bot--background: var(--chat--color-white);
-	--chat--message--bot--color: var(--chat--color-dark);
+
+	--chat--message--margin-bottom: 0.6rem;
+
+
+	/* BOT MESSAGE */
+	--chat--message--bot--background: #ffffff;
+
+	--chat--message--bot--color: #001e3b;
+
 	--chat--message--bot--border: none;
-	--chat--message--user--background: var(--chat--color--secondary);
-	--chat--message--user--color: var(--chat--color-white);
+
+
+	/* USER MESSAGE */
+	--chat--message--user--background:
+		linear-gradient(135deg, #001e3b, #003366);
+
+	--chat--message--user--color: #ffffff;
+
 	--chat--message--user--border: none;
-	--chat--message--pre--background: rgba(0, 0, 0, 0.05);
-	--chat--messages-list--padding: var(--chat--spacing);
 
-	/* Toggle Button */
+
+	--chat--messages-list--padding: 1rem;
+
+
+	/* ========================
+	   TOGGLE BUTTON
+	======================== */
 	--chat--toggle--size: 64px;
-	--chat--toggle--width: var(--chat--toggle--size);
-	--chat--toggle--height: var(--chat--toggle--size);
+
 	--chat--toggle--border-radius: 50%;
-	--chat--toggle--background: var(--chat--color--primary);
-	--chat--toggle--hover--background: var(--chat--color--primary-shade-50);
-	--chat--toggle--active--background: var(--chat--color--primary--shade-100);
-	--chat--toggle--color: var(--chat--color-white);
 
-	/* Input Area */
-	--chat--textarea--height: 50px;
-	--chat--textarea--max-height: 30rem;
-	--chat--input--font-size: inherit;
-	--chat--input--border: 0;
-	--chat--input--border-radius: 0;
-	--chat--input--padding: 0.8rem;
-	--chat--input--background: var(--chat--color-white);
-	--chat--input--text-color: initial;
-	--chat--input--line-height: 1.5;
-	--chat--input--placeholder--font-size: var(--chat--input--font-size);
-	--chat--input--border-active: 0;
-	--chat--input--left--panel--width: 2rem;
+	--chat--toggle--background:
+		linear-gradient(135deg, #001e3b, #003366);
 
-	/* Button Styles */
-	--chat--button--padding: calc(var(--chat--spacing) * 5 / 8) var(--chat--spacing);
-	--chat--button--border-radius: var(--chat--border-radius);
-	--chat--button--font-size: 1rem;
-	--chat--button--line-height: 1;
-	--chat--button--color--primary: var(--chat--color-light);
-	--chat--button--background--primary: var(--chat--color--secondary);
-	--chat--button--border--primary: none;
-	--chat--button--color--primary--hover: var(--chat--color-light);
-	--chat--button--background--primary--hover: var(--chat--color-secondary-shade-50);
-	--chat--button--border--primary--hover: none;
-	--chat--button--color--primary--disabled: var(--chat--color-light);
-	--chat--button--background--primary--disabled: #81bbb1;
-	--chat--button--border--primary--disabled: none;
-	--chat--button--color--secondary: var(--chat--color-light);
-	--chat--button--background--secondary: hsl(0, 0%, 58%);
-	--chat--button--border--secondary: none;
-	--chat--button--color--secondary--hover: var(--chat--color-light);
-	--chat--button--background--secondary--hover: hsl(0, 0%, 51%);
-	--chat--button--border--secondary--hover: none;
-	--chat--button--color--secondary--disabled: var(--chat--color-light);
-	--chat--button--background--secondary--disabled: hsl(0, 0%, 78%);
-	--chat--button--border--secondary--disabled: none;
-	--chat--close--button--color-hover: var(--chat--color--primary);
+	--chat--toggle--hover--background: #002a55;
 
-	/* Send and File Buttons */
-	--chat--input--send--button--background: var(--chat--color-white);
-	--chat--input--send--button--color: var(--chat--color--secondary);
-	--chat--input--send--button--background-hover: var(--chat--color--primary-shade-50);
-	--chat--input--send--button--color-hover: var(--chat--color-secondary-shade-50);
-	--chat--input--file--button--background: var(--chat--color-white);
-	--chat--input--file--button--color: var(--chat--color--secondary);
-	--chat--input--file--button--background-hover: var(--chat--input--file--button--background);
-	--chat--input--file--button--color-hover: var(--chat--color-secondary-shade-50);
-	--chat--files-spacing: 0.25rem;
+	--chat--toggle--active--background: #003366;
 
-	/* Body and Footer */
-	--chat--body--background: var(--chat--color-light);
-	--chat--footer--background: var(--chat--color-light);
-	--chat--footer--color: var(--chat--color-dark);
+	--chat--toggle--color: #ffffff;
+
+	--chat--toggle--box-shadow:
+		0 10px 25px rgba(0,0,0,0.4);
+
+
+	/* ========================
+	   INPUT
+	======================== */
+	--chat--textarea--height: 48px;
+
+	--chat--input--font-size: 0.95rem;
+
+	--chat--input--border: none;
+
+	--chat--input--border-radius: 12px;
+
+	--chat--input--padding: 0.7rem 0.9rem;
+
+	--chat--input--background: #f8f9fb;
+
+	--chat--input--text-color: #001e3b;
+
+	--chat--input--border-active: 1px solid #1fa3ff;
+
+
+	/* ========================
+	   BUTTONS
+	======================== */
+	--chat--button--border-radius: 12px;
+
+	--chat--button--font-size: 0.9rem;
+
+
+	/* PRIMARY */
+	--chat--button--color--primary: #ffffff;
+
+	--chat--button--background--primary:
+		linear-gradient(135deg, #001e3b, #003366);
+
+	--chat--button--background--primary--hover: #002a55;
+
+
+	/* ========================
+	   SEND BUTTON
+	======================== */
+	--chat--input--send--button--background: transparent;
+
+	--chat--input--send--button--color: #001e3b;
+
+	--chat--input--send--button--background-hover: #e8f3ff;
+
+	--chat--input--send--button--color-hover: #1fa3ff;
+
+
+	/* ========================
+	   QUICK REPLIES (KLIKATTAVAT KYSYMYKSET)
+	======================== */
+	--chat--files-spacing: 0.4rem;
 }
+
+
+/* ========================
+   QUICK REPLY STYLING
+======================== */
+
+#n8n-chat .chat-suggestion,
+#n8n-chat .chat-quick-reply,
+#n8n-chat button[data-testid="quick-reply"] {
+
+	background: rgba(0, 30, 59, 0.08) !important;
+
+	border: 1px solid rgba(0, 30, 59, 0.2) !important;
+
+	border-radius: 20px !important;
+
+	padding: 6px 14px !important;
+
+	font-size: 0.85rem !important;
+
+	color: #001e3b !important;
+
+	transition: all 0.2s ease !important;
+
+	cursor: pointer !important;
+}
+
+#n8n-chat .chat-suggestion:hover,
+#n8n-chat .chat-quick-reply:hover,
+#n8n-chat button[data-testid="quick-reply"]:hover {
+
+	background: #001e3b !important;
+
+	color: white !important;
+
+	transform: translateY(-1px);
+}
+
+
+/* ========================
+   FLOATING EFFECT
+======================== */
+
+#n8n-chat {
+
+	backdrop-filter: blur(12px);
+
+	background: rgba(255,255,255,0.15);
+
+	border-radius: 18px;
+
+}
+
+
+/* ========================
+   SCROLLBAR (OPTIONAL)
+======================== */
+
+#n8n-chat ::-webkit-scrollbar {
+	width: 6px;
+}
+
+#n8n-chat ::-webkit-scrollbar-thumb {
+	background: rgba(0, 30, 59, 0.3);
+	border-radius: 10px;
+}
+
